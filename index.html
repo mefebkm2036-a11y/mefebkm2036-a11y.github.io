@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehmet Efe Büyükkaymaz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<style>
+:root{
+  --c1:#E3F6F5;--c2:#A7E0DB;--c3:#5FB0C9;--c4:#3E6D9C;--c5:#2A2F63;
+  --bg:#E3F6F5;--surface:#F4FCFB;--line:#A7E0DB;--text:#2A2F63;--muted:#3E6D9C;--accent:#3E6D9C;--accent2:#5FB0C9;--on-accent:#E3F6F5;--name:#4A3FA0;--lead:#4A8DB8;
+}
+[data-theme="dark"]{
+  --bg:#1D2147;--surface:#2A2F63;--line:#3E6D9C;--text:#E3F6F5;--muted:#A7E0DB;--accent:#5FB0C9;--accent2:#A7E0DB;--on-accent:#1D2147;--name:#C4B5FD;--lead:#8EC5F0;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;transition:background .4s,color .4s}
+body *{transition-property:background-color,border-color,color,fill,opacity,transform,box-shadow;transition-duration:.35s}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* language swap */
+main,footer,nav .links{transition:opacity .22s ease}
+body.swapping main,body.swapping footer,body.swapping nav .links{opacity:0}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem}
+.logo i{font-style:normal;color:var(--accent)}
+.links{display:flex;gap:28px;font-size:.95rem;font-weight:500}
+.links a:hover{color:var(--accent)}
+.tools{display:flex;gap:8px}
+.tool{height:38px;min-width:38px;padding:0 12px;border-radius:19px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 .85rem 'DM Sans';cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.tool:hover{border-color:var(--accent);color:var(--accent)}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sun{display:none}[data-theme="dark"] .sun{display:block}[data-theme="dark"] .moon{display:none}
+@media(max-width:720px){.links{display:none}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 70px}
+.hero p.tag{display:inline-block;padding:6px 16px;border-radius:99px;background:var(--c2);color:var(--c5);font-weight:600;font-size:.9rem;margin-bottom:24px}
+[data-theme="dark"] .hero p.tag{background:var(--c4);color:var(--c1)}
+h1{font-family:'Fraunces',serif;font-weight:700;font-style:italic;font-size:clamp(2.8rem,9vw,6rem);line-height:1.02;letter-spacing:-.02em;color:var(--accent);margin-bottom:28px}
+.lead{font-size:1.2rem;max-width:34em;color:var(--lead);margin-bottom:36px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:14px 28px;border-radius:14px;font-weight:600;border:2px solid var(--accent)}
+.btn.fill{background:var(--accent);color:var(--on-accent)}
+.btn.fill:hover{transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 35%,transparent)}
+.btn.line:hover{background:var(--accent);color:var(--on-accent)}
+
+/* sections */
+section.s{padding:90px 0;border-top:1px solid var(--line)}
+h2{font-family:'Fraunces',serif;font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:32px;letter-spacing:-.01em}
+.about{display:grid;gap:40px;grid-template-columns:1.4fr 1fr;align-items:start}
+.about p+p{margin-top:16px}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:18px}
+.facts small{display:block;color:var(--muted);font-size:.85rem}
+.facts b{font-weight:600}
+@media(max-width:720px){.about{grid-template-columns:1fr}}
+
+/* team */
+.team{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:36px}
+.team h3{font-family:'Fraunces',serif;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.25;margin-bottom:18px}
+.buarc span:nth-child(1){color:#3F9DB3}.buarc span:nth-child(2){color:#3B8DB0}
+.buarc span:nth-child(3){color:#387EAE}.buarc span:nth-child(4){color:#3570AB}.buarc span:nth-child(5){color:#3262A8}
+[data-theme="dark"] .buarc span:nth-child(1){color:#8ED3E3}[data-theme="dark"] .buarc span:nth-child(2){color:#80C3E6}
+[data-theme="dark"] .buarc span:nth-child(3){color:#74B3E8}[data-theme="dark"] .buarc span:nth-child(4){color:#69A3EA}[data-theme="dark"] .buarc span:nth-child(5){color:#5F94EC}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.more>div{overflow:hidden}
+.more.open{grid-template-rows:1fr}
+.more p{margin-top:16px}
+.toggle{margin-top:18px;background:none;border:0;color:var(--accent);font:600 1rem 'DM Sans';cursor:pointer;display:inline-flex;gap:8px;align-items:center;padding:4px 0}
+.toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;transition:transform .35s}
+.toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:720px){.edu{grid-template-columns:1fr}}
+.col h3{font-size:1rem;font-weight:700;color:var(--muted);margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.card h4{font-family:'Fraunces',serif;font-size:1.25rem;margin-bottom:2px}
+.card .sub{color:var(--muted);font-size:.95rem;margin-bottom:10px}
+.card ul{list-style:none;display:grid;gap:4px;font-size:.95rem}
+.card li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent2);margin-right:10px;vertical-align:middle}
+
+/* contact */
+.contact{text-align:center}
+.contact p{color:var(--muted);max-width:34em;margin:0 auto 36px}
+.socials{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.soc{width:64px;height:64px;border-radius:18px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--text)}
+.soc svg{width:26px;height:26px;fill:currentColor}
+.soc:hover{transform:translateY(-4px);color:#fff;border-color:transparent}
+.soc.li:hover{background:#0A66C2}
+.soc.ig:hover{background:linear-gradient(45deg,#F9CE34,#EE2A7B 50%,#6228D7)}
+.soc.x:hover{background:#000}
+.soc.gm:hover{background:#EA4335}
+.mailcopy{margin-top:26px;background:none;border:0;color:var(--text);cursor:pointer;font:inherit;display:inline-grid;gap:2px;padding:8px 14px;border-radius:12px}
+.mailcopy:hover{background:var(--surface)}.mailcopy small{color:var(--muted);font-size:.8rem}
+footer{padding:28px 0 40px;text-align:center;font-size:.85rem;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">MEB<i>.</i></a>
+    <div class="links">
+      <a href="#about" data-i="nav_about">Hakkımda</a>
+      <a href="#team" data-i="nav_team">Takım</a>
+      <a href="#experience" data-i="nav_exp">Deneyim</a>
+      <a href="#education" data-i="nav_edu">Eğitim</a>
+      <a href="#contact" data-i="nav_contact">İletişim</a>
+    </div>
+    <div class="tools">
+      <button class="tool" id="lang" aria-label="Dili değiştir / Change language">EN</button>
+      <button class="tool" id="theme" aria-label="Tema / Theme">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="tag" data-i="tag">Geleceğin Mühendisi</p>
+      <h1>Mehmet Efe<br>Büyükkaymaz</h1>
+      <p class="lead" data-i="lead">Boğaziçi Üniversitesi Elektrik-Elektronik Mühendisliği öğrencisi. Elektronik tasarım ve takım çalışmasıyla yaratıcı fikirleri çalışan sistemlere dönüştürmeyi gaye edindim.</p>
+      <div class="btns">
+        <a class="btn fill" href="#contact" data-i="cta1">İletişime Geç</a>
+        <a class="btn line" href="#team" data-i="cta2">Maceralarımı Gör</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="about">
+    <div class="wrap">
+      <h2 data-i="h_about">Hakkımda</h2>
+      <div class="about">
+        <div>
+          <p data-i="about1">Konya'nın Meram ilçesinde büyüdüm ve eğitim hayatımın önemli bir bölümünü Meram Fen Lisesi'nde tamamladım. Bu süreçte kazandığım disiplin ve merak duygusu beni mühendislik dünyasına yöneltti.</p>
+          <p data-i="about2">2024 yılında Boğaziçi Üniversitesi'ne adım attım. Hazırlık eğitimini C1 İngilizce seviyesiyle tamamlayarak akademik yetkinliğimi güçlendirdim. Şu an Elektrik-Elektronik Mühendisliği öğrencisi olarak eğitimime devam ediyorum.</p>
+        </div>
+        <div class="facts">
+          <div><small data-i="f_school">Okul</small><b data-i="f_school_v">Boğaziçi Üniversitesi</b></div>
+          <div><small data-i="f_home">Memleket</small><b>Konya / Meram</b></div>
+          <div><small data-i="f_lang">İngilizce</small><b data-i="f_lang_v">C1 (Hazırlık mezunu)</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="team">
+    <div class="wrap">
+      <div class="team">
+        <h3><span class="buarc"><span>B</span><span>U</span><span>A</span><span>R</span><span>C</span></span> <span data-i="team_title">– süregelen maceralarımız</span></h3>
+        <p data-i="team1">Boğaziçi Üniversitesi'nden bir tekno takımı olarak 2025 yılında TEKNOFEST İnsansız Sualtı Aracı Yarışması'na yönelik çalışmalar yürüttük.</p>
+        <div class="more" id="more"><div>
+          <p data-i="team2">2026 yılında da BUARC çatısı altında BuKubbe takımı olarak TEKNOFEST Çelikkubbe Hava Savunma Yarışması'na hazırlanıyoruz. Ben de takımın elektronik ekip kaptanlığı görevini üstlendim.</p>
+          <p data-i="team3">Yıldan yıla alanlarımıza yönelik teknik ve uygulamalı çalışmalar yürütmenin yanı sıra kalıcı dostluk bağları kurduğumuz bu takımda yer almaktan onur duyuyorum.</p>
+        </div></div>
+        <button class="toggle" id="toggle" aria-expanded="false" aria-controls="more" data-t="more">
+          <span data-i="more">Devamını oku</span>
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="experience">
+    <div class="wrap">
+      <h2 data-i="h_exp">Deneyim</h2>
+      <div class="team">
+        <h3 data-i="exp_title">Kişisel Bir Proje Hakkında</h3>
+        <p data-i="exp1">Boğaziçi müfredatı kapsamında 2. dönemde verilen bir ödevin ana görevinden esinlenen, ancak amaç ve yöntem bakımından ondan büyük oranda ayrışan kişisel bir Logisim projesi tasarladım. Bir otoparktaki sürücülerin basacağı giriş ve çıkış izni butonlarını ve çıkış yapacak aracın park numarasının ikili (binary) kodunu girdi olarak alan bu proje; kapıların açık kalmasını sağlayan sinyalleri ve giren araca atanan park numarasını 7 segmentli ekranlarda gösteren sinyalleri çıktı olarak veriyor.</p>
+        <div class="more" id="more2"><div>
+          <p data-i="exp2">Butonların sürekli basılı tutulabileceğini, bir kez tıklanabileceğini, 7 segmentli ekran göründükten ve kapı açıldıktan sonra bile basılı tutulabileceğini ya da kapı kapanmadan bir sonraki sürücü tarafından tıklanabileceğini varsaydım. Bu girdilerin ardışık olarak gelebileceği TÜM kombinasyonları, tasarımımda kenar tetikleme (edge trigger) ve mandal (latch) mekanizmalarını kullanarak, yapay zekâdan ve diğer kaynaklardan neredeyse tamamen bağımsız biçimde ele aldım.</p>
+          <p data-i="exp3">Bu projeyi yaptığım dönemde üniversite müfredatından edindiğim altyapı doğal olarak sınırlıydı ve görevi kapsamlı ve kusursuz biçimde tamamlamak kolay değildi. Yaptığım testlerde son üründe hiçbir eksik tespit edemedim. Bu sonucu; etraflıca ve ayrıntılı düşünme becerimin, disiplinimin, alanıma yatkınlığımın ve yetkinliğimin bir göstergesi olarak görüyorum.</p>
+        </div></div>
+        <button class="toggle" aria-expanded="false" aria-controls="more2" data-t="more2">
+          <span data-i="more">Devamını oku</span>
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="education">
+    <div class="wrap">
+      <h2 data-i="h_edu">Eğitim</h2>
+      <div class="edu">
+        <div class="col">
+          <h3 data-i="past">Geçmiş</h3>
+          <div class="card">
+            <h4>Meram Fen Lisesi</h4>
+            <p class="sub" data-i="hs">Ortaöğretim</p>
+            <ul>
+              <li data-i="hs1">Sayısal odaklı müfredat</li>
+              <li data-i="hs2">Konya'nın öncü fen lisesi</li>
+              <li data-i="hs3">Ortalama: 98,2</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col">
+          <h3 data-i="ongoing">Devam Eden</h3>
+          <div class="card">
+            <h4 data-i="bogazici">Boğaziçi Üniversitesi</h4>
+            <p class="sub" data-i="ee">Elektrik-Elektronik Mühendisliği (Lisans)</p>
+            <ul>
+              <li data-i="prep">Hazırlık sınıfından C1 İngilizceyle mezun</li>
+              <li data-i="gpa">GPA: 3,44</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Hayat Talebesi</h4>
+            <p class="sub">Student of Life</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s contact" id="contact">
+    <div class="wrap">
+      <h2 data-i="h_contact">Bağlantıda Kalalım</h2>
+      <p data-i="contact_p">Yeni projeler, staj imkânları veya akademik iş birlikleri için benimle her zaman iletişime geçebilirsiniz.</p>
+      <div class="socials">
+        <a class="soc li" href="https://www.linkedin.com/in/mehmet-efe-b%C3%BCy%C3%BCkkaymaz-a7948131a" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5z"/></svg></a>
+        <a class="soc ig" href="https://www.instagram.com/mefebkm" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.4A4.6 4.6 0 1 0 12 16.6 4.6 4.6 0 0 0 12 7.4zm0 7.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5.9-7.8a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21 8c-.1-1.4-.4-2.6-1.4-3.6S17.400 3.100 16 3c-1.400-.1-6.600-.1-8 0-1.400.1-2.600.4-3.600 1.400S3.100 6.600 3 8c-.1 1.400-.1 6.600 0 8 .1 1.400.4 2.600 1.400 3.600s2.200 1.300 3.600 1.400c1.400.1 6.600.1 8 0 1.400-.1 2.600-.4 3.600-1.400s1.300-2.200 1.400-3.600c.1-1.400.1-6.600 0-8zm-2 9.500a3 3 0 0 1-1.700 1.700c-1.200.5-4 .4-5.300.4s-4.100.1-5.300-.4A3 3 0 0 1 4.900 17.500c-.5-1.200-.4-4-.4-5.500s-.1-4.100.4-5.300A3 3 0 0 1 6.600 5c1.200-.5 4-.4 5.400-.4s4.100-.1 5.300.4A3 3 0 0 1 19 6.700c.5 1.200.4 4 .4 5.300s.1 4.100-.4 5.500z"/></svg></a>
+        <a class="soc x" href="https://x.com/Mefebkm" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.200 2.300h3.300l-7.200 8.300 8.500 11.200h-6.700l-5.200-6.800-6 6.800H1.600l7.700-8.800L1.200 2.300H8l4.700 6.200 5.500-6.200zm-1.200 17.500h1.800L7 4.200H5.100L17 19.800z"/></svg></a>
+        <a class="soc gm" href="https://mail.google.com/mail/?view=cm&fs=1&to=mefebkm2036@gmail.com" target="_blank" rel="noopener" aria-label="Gmail"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.500 2 7.500 5.500L19.500 7H4.500zM4 9.100V17h16V9.100l-8 5.800-8-5.800z"/></svg></a>
+      </div>
+      <button class="mailcopy" id="mailcopy" type="button"><b id="mailtxt">mefebkm2036@gmail.com</b><small data-i="copyhint">Adresi kopyalamak için tıkla</small></button>
+    </div>
+  </section>
+</main>
+
+<footer><p id="copy">© 2026 Mehmet Efe Büyükkaymaz. Tüm hakları saklıdır.</p></footer>
+
+<script>
+const T = {
+  tr:{nav_about:"Hakkımda",nav_team:"Takım",nav_edu:"Eğitim",nav_exp:"Deneyim",nav_contact:"İletişim",tag:"Geleceğin Mühendisi",
+    lead:"Boğaziçi Üniversitesi Elektrik-Elektronik Mühendisliği öğrencisi. Elektronik tasarım ve takım çalışmasıyla yaratıcı fikirleri çalışan sistemlere dönüştürmeyi gaye edindim.",
+    cta1:"İletişime Geç",cta2:"Maceralarımı Gör",h_about:"Hakkımda",
+    about1:"Konya'nın Meram ilçesinde büyüdüm ve eğitim hayatımın önemli bir bölümünü Meram Fen Lisesi'nde tamamladım. Bu süreçte kazandığım disiplin ve merak duygusu beni mühendislik dünyasına yöneltti.",
+    about2:"2024 yılında Boğaziçi Üniversitesi'ne adım attım. Hazırlık eğitimini C1 İngilizce seviyesiyle tamamlayarak akademik yetkinliğimi güçlendirdim. Şu an Elektrik-Elektronik Mühendisliği öğrencisi olarak eğitimime devam ediyorum.",
+    f_school:"Okul",f_school_v:"Boğaziçi Üniversitesi",f_home:"Memleket",f_lang:"İngilizce",f_lang_v:"C1 (Hazırlık mezunu)",
+    team_title:"– süregelen maceralarımız",
+    team1:"Boğaziçi Üniversitesi'nden bir tekno takımı olarak 2025 yılında TEKNOFEST İnsansız Sualtı Aracı Yarışması'na yönelik çalışmalar yürüttük.",
+    team2:"2026 yılında da BUARC çatısı altında BuKubbe takımı olarak TEKNOFEST Çelikkubbe Hava Savunma Yarışması'na hazırlanıyoruz. Ben de takımın elektronik ekip kaptanlığı görevini üstlendim.",
+    team3:"Yıldan yıla alanlarımıza yönelik teknik ve uygulamalı çalışmalar yürütmenin yanı sıra kalıcı dostluk bağları kurduğumuz bu takımda yer almaktan onur duyuyorum.",
+    more:"Devamını oku",less:"Daha az göster",h_edu:"Eğitim",h_exp:"Deneyim",exp_title:"Kişisel Bir Proje Hakkında",exp1:"Boğaziçi müfredatı kapsamında 2. dönemde verilen bir ödevin ana görevinden esinlenen, ancak amaç ve yöntem bakımından ondan büyük oranda ayrışan kişisel bir Logisim projesi tasarladım. Bir otoparktaki sürücülerin basacağı giriş ve çıkış izni butonlarını ve çıkış yapacak aracın park numarasının ikili (binary) kodunu girdi olarak alan bu proje; kapıların açık kalmasını sağlayan sinyalleri ve giren araca atanan park numarasını 7 segmentli ekranlarda gösteren sinyalleri çıktı olarak veriyor.",exp2:"Butonların sürekli basılı tutulabileceğini, bir kez tıklanabileceğini, 7 segmentli ekran göründükten ve kapı açıldıktan sonra bile basılı tutulabileceğini ya da kapı kapanmadan bir sonraki sürücü tarafından tıklanabileceğini varsaydım. Bu girdilerin ardışık olarak gelebileceği TÜM kombinasyonları, tasarımımda kenar tetikleme (edge trigger) ve mandal (latch) mekanizmalarını kullanarak, yapay zekâdan ve diğer kaynaklardan neredeyse tamamen bağımsız biçimde ele aldım.",exp3:"Bu projeyi yaptığım dönemde üniversite müfredatından edindiğim altyapı doğal olarak sınırlıydı ve görevi kapsamlı ve kusursuz biçimde tamamlamak kolay değildi. Yaptığım testlerde son üründe hiçbir eksik tespit edemedim. Bu sonucu; etraflıca ve ayrıntılı düşünme becerimin, disiplinimin, alanıma yatkınlığımın ve yetkinliğimin bir göstergesi olarak görüyorum.",past:"Geçmiş",ongoing:"Devam Eden",hs:"Ortaöğretim",
+    hs1:"Sayısal odaklı müfredat",hs2:"Konya'nın öncü fen lisesi",hs3:"Ortalama: 98,2",
+    bogazici:"Boğaziçi Üniversitesi",ee:"Elektrik-Elektronik Mühendisliği (Lisans)",gpa:"GPA: 3,44",prep:"Hazırlık sınıfından C1 İngilizceyle mezun",
+    h_contact:"Bağlantıda Kalalım",contact_p:"Yeni projeler, staj imkânları veya akademik iş birlikleri için benimle her zaman iletişime geçebilirsiniz.",
+    copy:"© 2026 Mehmet Efe Büyükkaymaz. Tüm hakları saklıdır.",copyhint:"Adresi kopyalamak için tıkla",copied:"Kopyalandı ✓",btn:"EN"},
+  en:{nav_about:"About",nav_team:"Team",nav_edu:"Education",nav_exp:"Experience",nav_contact:"Contact",tag:"Engineer of the Future",
+    lead:"Electrical and Electronics Engineering student at Boğaziçi University. My goal is to turn creative ideas into working systems through electronic design and teamwork.",
+    cta1:"Get in Touch",cta2:"See My Adventures",h_about:"About Me",
+    about1:"I grew up in the Meram district of Konya and completed a significant part of my education at Meram Science High School. The discipline and curiosity I gained there led me toward the world of engineering.",
+    about2:"I started at Boğaziçi University in 2024. I completed the preparatory program at C1 level in English, which strengthened my academic skills. I am currently continuing my studies in Electrical and Electronics Engineering.",
+    f_school:"School",f_school_v:"Boğaziçi University",f_home:"Hometown",f_lang:"English",f_lang_v:"C1 (Prep graduate)",
+    team_title:"– our ongoing adventures",
+    team1:"In 2025, we worked toward the TEKNOFEST Unmanned Underwater Vehicle Competition as a tech team from Boğaziçi University.",
+    team2:"In 2026, as the BuKubbe team under BUARC, we are preparing for the TEKNOFEST Çelikkubbe Air Defense Competition. I have taken on the role of the team's electronics captain.",
+    team3:"Beyond carrying out technical, hands-on work in our fields year after year, we have built lasting friendships, and I am proud to be part of this team.",
+    more:"Read more",less:"Show less",h_edu:"Education",h_exp:"Experience",exp_title:"About a Personal Project",exp1:"I designed a personal Logisim project inspired by the main task of an assignment given in the second semester of the Boğaziçi curriculum, but differing greatly from it in both purpose and means. The project takes as input the entry and exit permission buttons that drivers press in a parking garage, along with the binary code of the parking spot number of the exiting car. As output, it produces the signals that keep the gates open and the signals that display the spot number assigned to the entering car on 7-segment displays.",exp2:"I assumed that the buttons can be pushed constantly, clicked once, held even after the 7-segment display came on and the gate opened, or even clicked by the next driver before the gate closed. I addressed ALL of the sequential combinations of these inputs by using edge-trigger and latch mechanics in my design, almost completely independent of AI or other sources.",exp3:"The background I had gained from the university curriculum by the time of this project was naturally limited, and completing the task comprehensively and flawlessly was challenging. In my tests, I could not find any flaw in the final product. I regard this result as an indication of my thorough and detail-oriented thinking, my discipline, and my aptitude and competence in my field.",past:"Past",ongoing:"Ongoing",hs:"Secondary Education",
+    hs1:"Science and math-focused curriculum",hs2:"A leading science high school in Konya",hs3:"Average: 98.2",
+    bogazici:"Boğaziçi University",ee:"Electrical and Electronics Engineering (B.Sc.)",gpa:"GPA: 3.44",prep:"Graduated from the prep program with C1 English",
+    h_contact:"Let's Stay in Touch",contact_p:"Feel free to reach out about new projects, internships, or academic collaborations.",
+    copy:"© 2026 Mehmet Efe Büyükkaymaz. All rights reserved.",copyhint:"Click to copy the address",copied:"Copied ✓",btn:"TR"}
+};
+const $=s=>document.querySelector(s), root=document.documentElement;
+let lang='tr';
+try{lang=localStorage.getItem('lang')||((navigator.language||'tr').startsWith('tr')?'tr':'en')}catch(e){}
+
+function applyLang(l){
+  lang=l; root.lang=l; const d=T[l];
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=d[el.dataset.i]; if(v) el.textContent=v;});
+  $('#copy').textContent=d.copy; $('#lang').textContent=d.btn;
+  document.querySelectorAll('.toggle').forEach(b=>{if(b.getAttribute('aria-expanded')==='true') b.querySelector('span').textContent=d.less;});
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+applyLang(lang);
+
+$('#lang').onclick=()=>{
+  document.body.classList.add('swapping');
+  setTimeout(()=>{applyLang(lang==='tr'?'en':'tr'); document.body.classList.remove('swapping');},230);
+};
+$('#theme').onclick=()=>{
+  const t=root.dataset.theme==='dark'?'light':'dark'; root.dataset.theme=t;
+  try{localStorage.setItem('theme',t)}catch(e){}
+};
+$('#mailcopy').onclick=async()=>{
+  const h=$('#mailcopy small'),m='mefebkm2036@gmail.com';
+  try{await navigator.clipboard.writeText(m)}catch(e){const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
+  h.textContent=T[lang].copied; setTimeout(()=>h.textContent=T[lang].copyhint,1800);
+};
+document.querySelectorAll('.toggle').forEach(b=>{b.onclick=()=>{
+  const open=document.getElementById(b.dataset.t).classList.toggle('open');
+  b.setAttribute('aria-expanded',open);
+  b.querySelector('span').textContent=T[lang][open?'less':'more'];
+};});
+</script>
+</body>
+</html>
